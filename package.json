@@ -1,0 +1,29 @@
+{
+  "name": "staydesk",
+  "version": "0.2.0",
+  "description": "Student housing manager: landlord dashboard, student app and API",
+  "private": true,
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=18.11"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "test": "node --test",
+    "db:dump": "node server/dump.js",
+    "db:reset": "node -e \"const fs=require('fs');const p=require('./server/config').dbPath;for(const f of [p,p+'-wal',p+'-shm']){try{fs.unlinkSync(f)}catch(e){}};console.log('Database deleted. Run npm run seed or just start the server.')\""
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.4",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0"
+  }
+}
